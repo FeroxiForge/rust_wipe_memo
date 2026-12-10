@@ -249,7 +249,7 @@ def send_wipe_update(config: dict, target_wipe_local: datetime, is_wipe_live: bo
     footer_timestamp = now_local.strftime(f"%Y-%m-%d %H:%M:%S {tz_abbr}")
 
     embed = {
-        "title": f"🐦‍🔥 Rust Server Wipe Schedule",
+        "title": f"🐦‍🔥 {config['embed_id']}",
         "description": f"{RUST_WIPE_MEMO_NAME} {RUST_WIPE_MEMO_VERSION} {RUST_WIPE_MEMO_COPYRIGHT}",
         "color": 13451563,
         "fields": [
@@ -258,7 +258,7 @@ def send_wipe_update(config: dict, target_wipe_local: datetime, is_wipe_live: bo
             {"name": "🕗 Local Wipe Timestamp:", "value": f"<t:{unix_timestamp}:F>\n(<t:{unix_timestamp}:R>)", "inline": False},
         ],
         "footer": {
-            "text": f"Rust Wipe Memo • Updated {footer_timestamp}",
+            "text": f"{config['embed_id']} • Updated {footer_timestamp}",
         },
     }
 
