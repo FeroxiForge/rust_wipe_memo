@@ -1,8 +1,8 @@
 # Rust Wipe Memo
 
-Rust Wipe Memo is a simple, lightweight Python 3 script that publishes the official Facepunch [Rust](https://rust.facepunch.com) server wipe schedule, by posting reminders, live wipe notices, and dynamic countdowns to a designated Discord channel via a Webhook.
+Rust Wipe Memo is a simple, lightweight Python 3 script that publishes the official Facepunch [Rust](https://rust.facepunch.com) server wipe schedule, by posting reminders, live wipe notices, and dynamic countdowns to a designated Discord server channel via a Webhook.
 
-It runs on a Linux server as a background process or in a detached `screen` session on a keep-alive loop. Then it triggers when the criteria is met for date/time and sends an embed to the designated Discord channel.
+It runs on a Linux system as a background process or in a detached `screen` session on a keep-alive loop. Then it triggers when the criteria is met for date/time and sends an embed to the designated Discord channel.
 
 `Rust Wipe Memo` was developed and tested on [Slackware64 15.0](http://slackware.com), and further tested on [Ubuntu 26.04.1 LTS](https://ubuntu.com/). Its primary purpose is for [Feroxi Forge](https://discord.gg/y6zxN2SsjC) Discord server to post reminders and notices for the [Rust](https://rust.facepunch.com) wipe schedule. 
 
@@ -117,6 +117,14 @@ Suggested directory structure:
    ```
 **NOTE:**     
 The `.config/rust_wipe_memo/rust_wipe_memo_state.json` file does not need creating or preparing with a schema. The `rust_wipe_memo.py` script will do both of these things, and maintain it. 
+
+### Installation on Windows ???
+
+Yes, very possible. The only extra requirement on Windows compared to Linux is installing `tzdata` alongside `python-dotenv` so ZoneInfo has timezone definitions. With python-dotenv and tzdata installed on Windows the `rust_wipe_memo.py` script runs without any code changes.
+
+```code
+pip install python-dotenv tzdata
+```
 
 ### Create a Discord Webhook
 
