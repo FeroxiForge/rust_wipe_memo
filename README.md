@@ -120,7 +120,7 @@ The `.config/rust_wipe_memo/rust_wipe_memo_state.json` file does not need creati
 
 ### Installation on Windows ???
 
-Yes, very possible. The only extra requirement on Windows compared to Linux is installing `tzdata` alongside `python-dotenv` so ZoneInfo has timezone definitions. With python-dotenv and tzdata installed on Windows the `rust_wipe_memo.py` script runs without any code changes.
+Yes, very possible. The only extra requirement on Windows compared to Linux is installing `tzdata` alongside `python-dotenv` so that ZoneInfo has timezone definitions. With python-dotenv and tzdata installed on Windows the `rust_wipe_memo.py` script runs without any code changes. Atomic file saves (`os.replace()`) is supported natively on Windows in Python 3.3+, so `save_sent_state()` works as intended.
 
 ```code
 pip install python-dotenv tzdata
