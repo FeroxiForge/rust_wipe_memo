@@ -49,7 +49,7 @@ It runs on a Linux server as a background process or in a detached `screen` sess
 `rust_wipe_256.png` : Rust Wipe Memo icon - 256x256 pixels. Created in [GIMP](https://www.gimp.org/) using the official [Rust](https://rust.facepunch.com) emblem and overlayed with a ball of fire image.         
 `rust_wipe_512.png` : Rust Wipe Memo icon - 512x512 pixels. Created in [GIMP](https://www.gimp.org/) using the official [Rust](https://rust.facepunch.com) emblem and overlayed with a ball of fire image.         
 
-`rust_wipe_memo.jpg` : Screenshot of a live, active, and working Discord channel embed, configured with a Discord Webhook, and populated by `rust.d_live.py` running via a scheduled cron job on the [Feroxi Forge](https://penthux.net) web server. This is just a visual example of working `rust.d_live.py` results, and serves no other practical purpose.
+`rust_wipe_memo.jpg` : Screenshot of a live, active, and working Discord channel embed, configured with a Discord Webhook, and populated by `rust_wipe_memo.py` running via a scheduled cron job on the [Feroxi Forge](https://penthux.net) web server. This is just a visual example of working `rust_wipe_memo.py` results, and serves no other practical purpose.
 
 `README.md` : [This file.](README.md)
 
