@@ -67,7 +67,7 @@ This screenshot was taken directly from [Feroxi Forge Discord server](https://di
 
 - Linux OS ([Slackware](http://slackware.com), [Ubuntu](https://ubuntu.com/), [Fedora](https://fedoraproject.org/), etc.)
 - Minimum of Python 3.9 installed - required for built-in `zoneinfo` support (use `python3 --version` command to verify)
-- The `python-dotenv` library installing on your Linux system.
+- The `python-dotenv` library installing on your Linux system
 - A Discord Webhook URL `key-value pair` set on target announcement channel
 
 **USER NOTE:**
