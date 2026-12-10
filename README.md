@@ -27,7 +27,7 @@ It runs on a Linux server as a background process or in a detached `screen` sess
 ## Features
 
 - Uses `python-dotenv` alongside Python standard libraries (`zoneinfo`, `urllib`, `json`, `datetime`, `pathlib`) to load configuration settings from `~/.config/rust_wipe_memo/.rust_wipe_memo.env`.
-- Allows users to configure as many 24-hour update times as needed (`EMBED_REMINDER`), plus an automatic live alert within 5 minutes of wipe time.
+- Allows users to configure as many 24hr update times as needed (`EMBED_REMINDER`), plus an automatic live alert within 5 minutes of wipe time.
 - Calculates wipe times using standard IANA timezones (`DEFAULT_TIMEZONE`) and renders Discord `<t:UNIX:F>` / `<t:UNIX:R>` tags so every player sees the wipe in their own local time.
 - Tracks sent announcements in a local JSON state file (`rust_wipe_memo_state.json`) to prevent duplicate posts after a restart and automatically retries every 10 seconds if Discord or the network is temporarily unreachable.
 
@@ -138,8 +138,8 @@ All settings are loaded from `~/.config/rust_wipe_memo/.rust_wipe_memo.env`.
 | `WIPE_FREQUENCY` | No | `monthly` | Wipe schedule frequency: `weekly`, `biweekly`, or `monthly`. |
 | `SERVER_WIPE_DAY` | No | `4` | Day of the week: `0`=Sunday, `1`=Monday, `2`=Tuesday, `3`=Wednesday, `4`=Thursday, `5`=Friday, `6`=Saturday. For `monthly`, selects the *first* occurrence of that weekday in the month. |
 | `ANNOUNCEMENT_DAY` | No | `all` | Day(s) of the week to post scheduled reminders: `all` or space-separated day numbers (`0`=Sunday through `6`=Saturday, e.g. `0 2 4 6`). Live wipe alerts still trigger automatically on the scheduled wipe day/time. |
-| `SERVER_WIPE_TIME` | No | `19:00` | Local 24-hour wipe time (`HH:MM`). |
-| `EMBED_REMINDER` | No | `01:00 07:00 13:00 19:00` | Space-separated list of 24-hour (`HH:MM`) times to post Discord updates on configured `ANNOUNCEMENT_DAY` days. |
+| `SERVER_WIPE_TIME` | No | `19:00` | Local 24hr wipe time (`HH:MM`). |
+| `EMBED_REMINDER` | No | `01:00 07:00 13:00 19:00` | Space-separated list of 24hr (`HH:MM`) times to post Discord updates on configured `ANNOUNCEMENT_DAY` days. |
 | `BIWEEKLY_ANCHOR_DATE` | Conditional | — | **Required only when `WIPE_FREQUENCY=biweekly`.** A known scheduled wipe date (`YYYY-MM-DD`) matching `SERVER_WIPE_DAY` to establish the 14-day cycle. |
 | `THUMBNAIL_IMG_URL` | No | *(blank)* | Optional image URL (`png`/`jpg`/`webp`) for the embed thumbnail. |
 | `EMBED_IMG_URL` | No | *(blank)* | Optional image URL (`png`/`jpg`/`webp`) for the main embed banner image. |
@@ -169,10 +169,10 @@ SERVER_WIPE_DAY=4
 # Separate multiple days with a space (i.e. 1 3 5) or specify all [days]
 ANNOUNCEMENT_DAY=all
 
-# Local 24HR wipe time
+# Local 24hr wipe time
 SERVER_WIPE_TIME=19:00
 
-# Local 24HR Discord update time - separate multiple times with spaces
+# Local 24hr Discord update time - separate multiple times with spaces
 EMBED_REMINDER=00:00 07:00 12:00 19:00
 
 # Required only when WIPE_FREQUENCY=biweekly
