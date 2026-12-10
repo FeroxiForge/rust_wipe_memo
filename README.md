@@ -126,9 +126,9 @@ EMBED_REMINDER=00:00 07:00 12:00 19:00
 BIWEEKLY_ANCHOR_DATE=2026-12-03
 
 # Optional embed image URL - leave blank to omit
-THUMBNAIL_IMG_URL=https://penthux.net
-EMBED_IMG_URL=https://penthux.net
-FOOTER_IMG_URL=https://penthux.net
+THUMBNAIL_IMG_URL=https://your_domain.com/path/to/your/thumbnail_icon.png
+EMBED_IMG_URL=https://your_domain.com/path/to/your/main_image.jpg
+FOOTER_IMG_URL=https://your_domain.com/path/to/your/footer_icon.png
 ```
 
 ## Usage
