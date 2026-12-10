@@ -9,7 +9,7 @@
 # 2026-12-05 - FeroxiForge : Quick-n-dirty R&D script
 # 2026-12-09 - FeroxiForge : Production release version
 #
-RUST_WIPE_MEMO_VERSION = "v1.12"
+RUST_WIPE_MEMO_VERSION = "v1.18"
 #
 # Script to publish a reminder and countdown to Rust server wipe date/time.
 #
