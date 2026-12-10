@@ -61,7 +61,7 @@ This screenshot was taken directly from [Feroxi Forge Discord server](https://di
 3. Create the configuration directory and install the example `.env` file:
    ```bash
    mkdir -p -m 700 ~/.config/rust_wipe_memo
-   install -m 600 .env.example ~/.config/rust_wipe_memo/.rust_wipe_memo.env
+   install -m 600 env.example ~/.config/rust_wipe_memo/.rust_wipe_memo.env
    ```
 
 4. Edit `.rust_wipe_memo.env` with your server settings:
