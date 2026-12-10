@@ -83,7 +83,7 @@ Suggested directory structure:
 ```text
 ~/
 ├── bin/
-│   └── rust_wipe_memo.py             # Executable Python 3 script
+│   └── rust_wipe_memo.py            # Executable Python 3 script
 └── .config/
     └── rust_wipe_memo/
         └── .rust_wipe_memo.env      # User configuration and secrets
