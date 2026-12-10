@@ -159,10 +159,15 @@ To run Rust Wipe Memo continuously in the background (for example, using `nohup`
    /usr/bin/screen -dmUS rust_wipe /usr/bin/python3 ~/bin/rust_wipe_memo.py
    ```
 
-2. Add an `@reboot` entry to your user `crontab` (`crontab -e`) to start it automatically on boot:
+2. Add `@reboot` entry to your user `crontab` (`crontab -e`) to start it automatically on boot:
 
    ```cron
    @reboot /usr/bin/nohup /usr/bin/python3 ~/bin/rust_wipe_memo.py >/dev/null 2>&1 &
+   ```
+Or in a screen:
+
+   ```bash
+   @reboot /usr/bin/screen -dmUS rust_wipe /usr/bin/python3 ~/bin/rust_wipe_memo.py
    ```
 
 ## State & Log Files
