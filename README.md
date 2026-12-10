@@ -2,7 +2,7 @@
 
 Rust Wipe Memo is a simple, lightweight Python 3 script that publishes the official Facepunch RustDedicated server wipe schedule, by posting reminders, live wipe notices, and dynamic countdowns to a designated Discord channel via a Webhook.
 
-It runs on a remote server as a background process or in a detached `screen` session on a keep-alive loop. Then it triggers when the criteria is met for date/time and sends an embed to the designated Discord channel.
+It runs on a Linux server as a background process or in a detached `screen` session on a keep-alive loop. Then it triggers when the criteria is met for date/time and sends an embed to the designated Discord channel.
 
 Created for [Feroxi Forge](https://discord.gg) Discord server to post reminders and notices for the Rust wipe schedule.
 
@@ -35,7 +35,7 @@ Created for [Feroxi Forge](https://discord.gg) Discord server to post reminders 
 
 ![Rust Wipe Memo Screenshot](images/rust_wipe_memo.jpg)
 
-This screenshot was taken directly from [Feroxi Forge Discord server](https://discord.gg/K4QZTJr6Et) as an example of what Rust Wipe Memo embed looks like in operation.
+This screenshot was taken directly from [Feroxi Forge Discord server](https://discord.gg/y6zxN2SsjC) as an example of what Rust Wipe Memo embed looks like in operation.
 
 **NOTE:** In the Rust Wipe Memo screenshot, the embed icons were created by Feroxi Forge using the official Rust emblem and a ball of fire. The embed main image is from [Facepunch website News - Harder Core Update](https://rust.facepunch.com/news/harder-core).
 
