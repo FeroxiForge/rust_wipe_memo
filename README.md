@@ -37,7 +37,7 @@ Created for [Feroxi Forge](https://discord.gg/y6zxN2SsjC) Discord server to post
 
 This screenshot was taken directly from [Feroxi Forge Discord server](https://discord.gg/y6zxN2SsjC) as an example of what Rust Wipe Memo embed looks like in operation.
 
-**NOTE:** In the Rust Wipe Memo screenshot, the embed icons were created by Feroxi Forge using the official Rust emblem and a ball of fire. The embed main image is from [Facepunch website News - Harder Core Update](https://rust.facepunch.com/news/harder-core).
+**NOTE:** *In the Rust Wipe Memo screenshot, the embed icons were created by Feroxi Forge using the official Rust emblem and a ball of fire. The embed main image is from [Facepunch website News - Harder Core Update](https://rust.facepunch.com/news/harder-core).*
 
 ## Requirements
 
