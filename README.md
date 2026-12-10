@@ -86,7 +86,7 @@ Suggested directory structure:
 │   └── rust_wipe_memo.py             # Executable Python 3 script
 └── .config/
     └── rust_wipe_memo/
-         └── .rust_wipe_memo.env      # User configuration and secrets
+        └── .rust_wipe_memo.env      # User configuration and secrets
 ```
 
 **NOTE:**
