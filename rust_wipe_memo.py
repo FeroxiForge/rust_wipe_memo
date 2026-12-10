@@ -19,7 +19,7 @@ RUST_WIPE_MEMO_VERSION = "v1.18"
 # Configuration is loaded from the .env file beside this script.
 # The scheduler runs continuously. Start it once and leave it running.
 #
-# ~$ /usr/bin/python3 rust_wipe_memo.py
+# ~$ /usr/bin/python3 ~/bin/rust_wipe_memo.py
 #
 ######
 #
