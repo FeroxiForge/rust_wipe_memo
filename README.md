@@ -4,7 +4,7 @@ Rust Wipe Memo is a simple, lightweight Python 3 script that publishes the offic
 
 It runs on a Linux server as a background process or in a detached `screen` session on a keep-alive loop. Then it triggers when the criteria is met for date/time and sends an embed to the designated Discord channel.
 
-`Rust Wipe Memo` was developed and tested on [Slackware64 15.0](http://slackware.com), and further tested on [Ubuntu 26.04.1 LTS]{https://ubuntu.com/). Its primarily purpose is for [Feroxi Forge](https://discord.gg/y6zxN2SsjC) Discord server to post reminders and notices for the [Rust](https://rust.facepunch.com) wipe schedule. 
+`Rust Wipe Memo` was developed and tested on [Slackware64 15.0](http://slackware.com), and further tested on [Ubuntu 26.04.1 LTS](https://ubuntu.com/). Its primarily purpose is for [Feroxi Forge](https://discord.gg/y6zxN2SsjC) Discord server to post reminders and notices for the [Rust](https://rust.facepunch.com) wipe schedule. 
 
 **Note:** *[Rust](https://rust.facepunch.com/) is a hardcore multiplayer survival game by [Facepunch Studios](https://facepunch.com/). **NOT** to be confused with the Rust programming language.*
 
