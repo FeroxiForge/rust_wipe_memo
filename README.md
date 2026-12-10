@@ -4,7 +4,7 @@ Rust Wipe Memo is a simple, lightweight Python 3 script that publishes the offic
 
 It runs on a Linux server as a background process or in a detached `screen` session on a keep-alive loop. Then it triggers when the criteria is met for date/time and sends an embed to the designated Discord channel.
 
-`Rust Wipe Memo` was developed and tested on [Slackware64 15.0](http://slackware.com), and further tested on [Ubuntu 26.04.1 LTS](https://ubuntu.com/). Its primarily purpose is for [Feroxi Forge](https://discord.gg/y6zxN2SsjC) Discord server to post reminders and notices for the [Rust](https://rust.facepunch.com) wipe schedule. 
+`Rust Wipe Memo` was developed and tested on [Slackware64 15.0](http://slackware.com), and further tested on [Ubuntu 26.04.1 LTS](https://ubuntu.com/). Its primary purpose is for [Feroxi Forge](https://discord.gg/y6zxN2SsjC) Discord server to post reminders and notices for the [Rust](https://rust.facepunch.com) wipe schedule. 
 
 **Note:** *[Rust](https://rust.facepunch.com/) is a hardcore multiplayer survival game by [Facepunch Studios](https://facepunch.com/). **NOT** to be confused with the Rust programming language.*
 
@@ -43,7 +43,7 @@ It runs on a Linux server as a background process or in a detached `screen` sess
 
 `rust_wipe_memo.py` : Python 3 script file.
 
-`env.example` : Template for configuration and settings. Contains your Discord Webhook URL key-par value secret when configured. Keep this file private.
+`env.example` : Template for configuration and settings. Contains your Discord Webhook URL key-pair value secret when configured. Keep this file private.
 
 `rust_wipe_128.png` : Rust Wipe Memo icon - 128x128 pixels. Created in [GIMP](https://www.gimp.org/) using the official [Rust](https://rust.facepunch.com) emblem and overlayed with a ball of fire image.     
 `rust_wipe_256.png` : Rust Wipe Memo icon - 256x256 pixels. Created in [GIMP](https://www.gimp.org/) using the official [Rust](https://rust.facepunch.com) emblem and overlayed with a ball of fire image.         
@@ -65,7 +65,7 @@ This screenshot was taken directly from [Feroxi Forge Discord server](https://di
 
 ## Requirements
 
-- Linux OS ([Slackware](http://slackware.com), [Ubuntu]{https://ubuntu.com/), [Debian](https://www.debian.org/), etc.)
+- Linux OS ([Slackware](http://slackware.com), [Ubuntu](https://ubuntu.com/), [Debian](https://www.debian.org/), etc.)
 - Minimum of Python 3.9 installed - required for built-in `zoneinfo` support (use `python3 --version` command to verify)
 - The `python-dotenv` library installing on your Linux system.
 - A Discord Webhook URL `key-value pair` set on target announcement channel
@@ -120,7 +120,7 @@ The `.config/rust_wipe_memo/rust_wipe_memo_state.json` file does not need creati
 
 ### Create a Discord Webhook
 
-1. Open Discord and go to the server and text channel where you want Rust Wipe Memop notices to appear.
+1. Open Discord and go to the server and text channel where you want Rust Wipe Memo notices to appear.
 2. Click the **Edit Channel** gear icon next to the channel name (requires **Manage Webhooks** permission).
 3. Select **Integrations** from the left menu, then click **New Webhook**.
 4. Give the Webhook a name (e.g., `Rust Wipe Memo`), optionally upload an avatar, and confirm the target channel.
