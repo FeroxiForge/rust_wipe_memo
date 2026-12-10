@@ -70,7 +70,7 @@ This screenshot was taken directly from [Feroxi Forge Discord server](https://di
    ```
 
 **NOTE:**     
-The `.config/rust_wipe_memo/rust_wipe_memo_state.json` file does not need creating or preparing with a schema. The script will do both of these things, and maintain it. 
+The `.config/rust_wipe_memo/rust_wipe_memo_state.json` file does not need creating or preparing with a schema. The `rust_wipe_memo.py` script will do both of these things, and maintain it. 
 
 ## Configuration
 
