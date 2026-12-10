@@ -166,7 +166,7 @@ To run Rust Wipe Memo continuously in the background (for example, using `nohup`
    ```
 3. Or in a screen:
 
-   ```bash
+   ```cron
    @reboot /usr/bin/screen -dmUS rust_wipe /usr/bin/python3 ~/bin/rust_wipe_memo.py
    ```
 
