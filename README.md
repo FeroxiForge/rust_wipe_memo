@@ -94,27 +94,33 @@ Suggested directory structure:
 
 ## Installation
 
-1. Install the `python-dotenv` dependency:
+1. Download the source:
+   ```bash
+   git clone https://github.com/FeroxiForge/rust_wipe_memo
+   ```
+
+2. Install the `python-dotenv` dependency:
    ```bash
    python3 -m pip install --user python-dotenv
    ```
 
-2. Install the script in your executable path (e.g. `~/bin`):
+3. Install the script in your executable path (e.g. `~/bin`):
    ```bash
    mkdir -p ~/bin
    install -m 750 rust_wipe_memo.py ~/bin/rust_wipe_memo.py
    ```
 
-3. Create the configuration directory and install the example `.env` file:
+4. Create the configuration directory and install the example `.env` file:
    ```bash
    mkdir -p -m 700 ~/.config/rust_wipe_memo
    install -m 600 env.example ~/.config/rust_wipe_memo/.rust_wipe_memo.env
    ```
 
-4. Edit `.rust_wipe_memo.env` with your server settings:
+5. Edit `.rust_wipe_memo.env` with your server settings:
    ```bash
    nano ~/.config/rust_wipe_memo/.rust_wipe_memo.env
    ```
+
 **NOTE:**     
 The `.config/rust_wipe_memo/rust_wipe_memo_state.json` file does not need creating or preparing with a schema. The `rust_wipe_memo.py` script will do both of these things, and maintain it. 
 
