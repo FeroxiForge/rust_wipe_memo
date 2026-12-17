@@ -97,6 +97,7 @@ Suggested directory structure:
 1. Download the source:
    ```bash
    git clone https://github.com/FeroxiForge/rust_wipe_memo
+   cd rust_wipe_memo
    ```
 
 2. Install the `python-dotenv` dependency:
