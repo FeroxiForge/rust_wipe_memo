@@ -331,7 +331,7 @@ def main() -> None:
     print(f"Wipe: {config['frequency']} / day {config['wipe_day']} / {config['wipe_time'].strftime('%H:%M')}")
     print(f"Discord announcement days: {days_label}")
     print(f"Discord update times: {reminder_label}")
-    print("Scheduler active. Press Ctrl+C to stop.\n", flush=True)
+    print("Scheduler active. Press Ctrl+C to abort.\n", flush=True)
 
     pending = None
     while True:
