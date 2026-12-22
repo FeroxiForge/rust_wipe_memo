@@ -25,7 +25,7 @@ RUST_WIPE_MEMO_VERSION = "v2.23"
 # Start rust_wipe_memo.py in a screen.
 #
 # ~$ /usr/bin/screen -dmUS rwmemo /usr/bin/python3 ~/bin/rust_wipe_memo.py
-# ~$ screen -x rwmemo
+# ~$ /usr/bin/screen -x rwmemo
 #
 ######
 #
