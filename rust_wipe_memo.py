@@ -4,12 +4,13 @@
 #
 # Github: https://github.com/FeroxiForge/rust_wipe_memo
 #
-# FF [Author] for Feroxi Forge Project: https://rust.penthux.net
+# Exaga [Author] for Feroxi Forge Project: https://rust.penthux.net
 #
-# 2026-12-05 - FeroxiForge : Quick-n-dirty R&D script
-# 2026-12-09 - FeroxiForge : Production release version
+# 2026-12-05 - Exaga : Quick-n-dirty R&D script
+# 2026-12-09 - Exaga : Production release version
+# 2026-12-22 - Exaga : Updates single embed instead of posting multiple
 #
-RUST_WIPE_MEMO_VERSION = "v1.18"
+RUST_WIPE_MEMO_VERSION = "v2.23"
 #
 # Script to publish a reminder and countdown to Rust server wipe date/time.
 #
@@ -20,6 +21,11 @@ RUST_WIPE_MEMO_VERSION = "v1.18"
 # The scheduler runs continuously. Start it once and leave it running.
 #
 # ~$ /usr/bin/python3 ~/bin/rust_wipe_memo.py
+#
+# Start rust_wipe_memo.py in a screen.
+#
+# ~$ /usr/bin/screen -dmUS rwmemo /usr/bin/python3 ~/bin/rust_wipe_memo.py
+# ~$ screen -x rwmemo
 #
 ######
 #
@@ -228,8 +234,8 @@ def save_sent_state(state: dict) -> None:
         json.dump(state, handle, indent=2)
     os.replace(temporary, STATE_FILE)
 
-# Format wipe timestamps/countdown and post Discord embed
-def send_wipe_update(config: dict, target_wipe_local: datetime, is_wipe_live: bool) -> None:
+# Format wipe timestamps/countdown and update Discord embed
+def send_wipe_update(config: dict, target_wipe_local: datetime, is_wipe_live: bool, sent_state: dict) -> None:
     local_tz = config["timezone"]
     now_local = datetime.now(local_tz)
     target_wipe_utc = target_wipe_local.astimezone(timezone.utc)
@@ -269,24 +275,27 @@ def send_wipe_update(config: dict, target_wipe_local: datetime, is_wipe_live: bo
     if config["footer_img_url"]:
         embed["footer"]["icon_url"] = config["footer_img_url"]
 
-    payload = {
-        "embeds": [embed],
-    }
-    request = urllib.request.Request(
-        config["webhook_url"],
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": f"RustWipeMemo/{RUST_WIPE_MEMO_VERSION}"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=15) as response:
-            if response.status not in (200, 204):
-                raise RuntimeError(f"Unexpected Discord HTTP status: {response.status}.")
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Discord HTTP {exc.code}: {detail}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Network error: {exc.reason}") from exc
+    payload = json.dumps({"embeds": [embed]}).encode("utf-8")
+    headers = {"Content-Type": "application/json", "User-Agent": f"RustWipeMemo/{RUST_WIPE_MEMO_VERSION}"}
+    webhook_url = config["webhook_url"]
+
+    # Edit existing message if we already have its ID stored in JSON
+    msg_id = sent_state.get("discord_msg_id")
+    if msg_id:
+        request = urllib.request.Request(f"{webhook_url}/messages/{msg_id}", data=payload, headers=headers, method="PATCH")
+        try:
+            with urllib.request.urlopen(request, timeout=15):
+                return
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
+
+    # Otherwise post a brand-new message and store its ID into the JSON dict
+    request = urllib.request.Request(f"{webhook_url}?wait=true", data=payload, headers=headers, method="POST")
+    with urllib.request.urlopen(request, timeout=15) as response:
+        new_id = json.loads(response.read().decode("utf-8")).get("id")
+        if new_id:
+            sent_state["discord_msg_id"] = str(new_id)
 
 # Check if a live wipe or scheduled reminder update is due and unsent
 def due_update(now_local: datetime, config: dict, sent_state: dict):
@@ -335,13 +344,15 @@ def main() -> None:
         if pending is not None:
             key, target, is_live = pending
             try:
-                send_wipe_update(config, target, is_live)
+                send_wipe_update(config, target, is_live, sent_state)
                 sent_state[key] = True
-                if len(sent_state) > 100:
+                if len(sent_state) > 101:
+                    msg_id = sent_state.pop("discord_msg_id")
                     sent_state = dict(list(sent_state.items())[-100:])
+                    sent_state["discord_msg_id"] = msg_id
                 save_sent_state(sent_state)
                 label = "wipe-live announcement" if is_live else f"scheduled update ({key.split(':', 1)[1]})"
-                print(f"Posted {label} to Discord.", flush=True)
+                print(f"Updated {label} on Discord.", flush=True)
                 pending = None
             except Exception as exc:
                 print(f"Discord update failed: {exc}. Retrying in {RETRY_INTERVAL_SECONDS}s.", file=sys.stderr, flush=True)
@@ -361,4 +372,4 @@ if __name__ == "__main__":
         sys.exit(1)
 
 
-# F3F0
+#EOF<*>
